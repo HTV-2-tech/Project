@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>桌面日历</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <div id="titlebar">
+      <span class="title">桌面日历</span>
+      <input type="range" id="opacity-slider" min="20" max="100" value="90" title="透明度">
+      <div class="title-btns">
+        <button id="btn-lock" title="锁定界面">🔓</button>
+        <button id="btn-min" title="最小化">─</button>
+        <button id="btn-close" title="关闭">✕</button>
+      </div>
+    </div>
+
+    <div id="lock-overlay" class="hidden"></div>
+
+    <div id="header">
+      <button id="btn-prev">◀</button>
+      <span id="month-label"></span>
+      <button id="btn-next">▶</button>
+      <button id="btn-today">今天</button>
+    </div>
+
+    <div id="weekdays">
+      <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+    </div>
+
+    <div id="calendar-grid"></div>
+
+    <div id="editor-panel" class="hidden">
+      <div class="editor-header">
+        <span id="editor-date"></span>
+        <button id="btn-close-editor">✕</button>
+      </div>
+      <div id="plan-items"></div>
+      <button id="btn-add-item">+ 添加</button>
+      <button id="btn-save">保存</button>
+      <button id="btn-delete" style="display:none">清空</button>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
